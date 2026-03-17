@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #0f172a; /* Slate 900 */
+  --color-accent: #334155; /* Slate 700 */
+  --radius-3xl: 1.5rem;
+  --radius-2xl: 1rem;
+}
+
+@layer base {
+  :root {
+    --bg-main: #fcfcfc;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+    --bg-header: rgba(255, 255, 255, 0.8);
+    --bg-input: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-main: #f1f5f9;
+    --bg-active: #f8fafc;
+  }
+
+  .dark {
+    --bg-main: #020617;
+    --bg-card: #0f172a;
+    --bg-sidebar: #0f172a;
+    --bg-header: rgba(15, 23, 42, 0.8);
+    --bg-input: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-main: #1e293b;
+    --bg-active: #1e293b;
+  }
+
+  body {
+    @apply bg-[var(--bg-main)] text-[var(--text-main)] antialiased transition-colors duration-300;
+    /* Prevent pull-to-refresh on mobile if needed, but usually we want it. 
+       However, we want to prevent horizontal scroll. */
+    overflow-x: hidden;
+    /* Support for safe areas (notches) */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Custom scrollbar for a cleaner look */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 dark:bg-slate-800 rounded-full;
+  }
+
+  /* Disable blue highlight on mobile tap */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.minimal-card {
+  @apply bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl transition-all duration-300;
+}
+
+.minimal-button {
+  @apply px-4 py-2 rounded-xl font-medium transition-all duration-200 active:scale-95;
+}
+
